@@ -522,7 +522,7 @@ function lamBai(){
   var mon=tao('div','the giam-sat'),thong=tao('p','gs-trangthai'),canh=tao('p','gs-canhbao');mon.append(thong,canh);canh.setAttribute('role','status');mon.hidden=true;
   var full=nut('Quay về toàn màn hình',function(){vaoFull()},mon);full.hidden=true;
   kq.hidden=true;
-  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><p></p><p class="gs-chinh-sach" role="status">Đang tải quy định kiểm tra…</p><button class="nutto" disabled>Bắt đầu làm bài</button>';
+  dau.innerHTML='<h2>Thông tin thí sinh</h2><label>Họ và tên<input name="ten" required maxlength="80" autocomplete="name"></label><label>Lớp<input name="lop" required maxlength="20"></label><label>Mã học sinh (nếu giáo viên cấp)<input name="hsid" maxlength="40" autocomplete="off"></label><p></p><p class="gs-chinh-sach" role="status">Đang tải quy định kiểm tra…</p><button class="nutto" disabled>Bắt đầu làm bài</button>';
   dau.querySelector('p').textContent='Thời gian '+D.phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài. Họ tên, lớp và bài làm được gửi về bảng điểm của giáo viên.';
   var policy=dau.querySelector('.gs-chinh-sach'),startBtn=dau.querySelector('button'),cfg=null;
   var names={TU_DO:'Luyện tập tự do',CANH_BAO:'Kiểm tra thường xuyên',NGHIEM_TUC:'Kiểm tra nghiêm túc'};
@@ -530,7 +530,7 @@ function lamBai(){
   function valid(c){return c&&names[c.mode]&&Number.isInteger(c.limit)&&c.limit>=1&&c.limit<=100}
   function loadCfg(){startBtn.disabled=true;policy.textContent='Đang tải quy định kiểm tra…';return fetch(D.gas+'?action=config&ma='+encodeURIComponent(D.ma),{cache:'no-store'}).then(function(r){return r.json()}).then(function(o){
     if(o.version!==2||!valid(o.config))throw Error('Chưa có cấu hình');
-    cfg=o.config;policy.textContent=names[cfg.mode]+' · Ngưỡng '+cfg.limit+' lần. '+(cfg.mode==='TU_DO'?'Không ghi nhật ký rời trang.':cfg.mode==='CANH_BAO'?'Ghi nhận tín hiệu, không tự nộp vì vi phạm.':'Yêu cầu toàn màn hình nếu thiết bị hỗ trợ; tự nộp khi đạt ngưỡng.')+' Không thu hình, âm thanh hoặc nội dung tab khác. Tín hiệu không phải bằng chứng gian lận.';startBtn.disabled=false;
+    cfg=o.config;var phut=Number(cfg.phut)||D.phut;dau.querySelector('p').textContent='Thời gian '+phut+' phút, tính từ lúc bấm Bắt đầu. Hết giờ bài tự nộp. Tải lại trang không mất bài. Họ tên, lớp, mã học sinh và bài làm được gửi về bảng điểm của giáo viên.';policy.textContent=names[cfg.mode]+' · Ngưỡng '+cfg.limit+' lần. '+(cfg.mode==='TU_DO'?'Không ghi nhật ký rời trang.':cfg.mode==='CANH_BAO'?'Ghi nhận tín hiệu, không tự nộp vì vi phạm.':'Yêu cầu toàn màn hình nếu thiết bị hỗ trợ; tự nộp khi đạt ngưỡng.')+' Không thu hình, âm thanh hoặc nội dung tab khác. Tín hiệu không phải bằng chứng gian lận.';startBtn.disabled=false;
   }).catch(function(){policy.textContent='Không tải được cấu hình của giáo viên. Kiểm tra mạng và tải lại trang.';startBtn.disabled=true})}
   function initLog(){if(!st.ac)st.ac={config:{mode:'TU_DO',limit:3},counts:{},events:[],total:0,awayMs:0,awaySince:0,fullState:'chua-yeu-cau'};if(!valid(st.ac.config))st.ac.config={mode:'TU_DO',limit:3}}
   function active(){return !!st.het&&!st.nop&&st.ac&&st.ac.config.mode!=='TU_DO'}
@@ -558,7 +558,7 @@ function lamBai(){
   function dau1(c){nutSo(c).classList.toggle('day',daLam(c))}
   function gom(){var v={};CAU.forEach(function(c){v[c.dataset.n]=lay(c)});return v}
   saiKhiDoi=function(c){dau1(c);st.v=gom();ghi(st)};
-  dau.addEventListener('submit',function(ev){ev.preventDefault();if(!valid(cfg))return;st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),het:Date.now()+D.phut*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;initLog();st.ac.config=cfg;ghi(st);chay();if(cfg.mode==='NGHIEM_TUC')vaoFull()});
+  dau.addEventListener('submit',function(ev){ev.preventDefault();if(!valid(cfg))return;st={ten:dau.ten.value.trim(),lop:dau.lop.value.trim(),hsid:dau.hsid.value.trim(),het:Date.now()+(Number(cfg.phut)||D.phut)*6e4,bat:Date.now(),luot:Date.now().toString(36)+Math.random().toString(36).slice(2,9),v:{}};if(!st.ten||!st.lop)return;initLog();st.ac.config=cfg;ghi(st);chay();if(cfg.mode==='NGHIEM_TUC')vaoFull()});
   function khoaBai(){khoa=true;clearInterval(gio);dh.textContent='ĐÃ NỘP';nop.hidden=true;full.hidden=true;CAU.forEach(function(c){c.querySelectorAll('input,textarea').forEach(function(x){x.readOnly=true})});if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen().catch(function(){})}
   function ketThuc(reason){if(st.nop)return;back();st.v=gom();st.reason=reason;st.nop=Date.now();ghi(st);khoaBai();cham()}
   function ra(o){st.kq=o;ghi(st);kq.hidden=false;kq.textContent='';
@@ -576,7 +576,7 @@ function lamBai(){
   function cho(x,lai){kq.hidden=false;kq.textContent='';kq.append(tao('p','',x));if(lai)nut('Gửi lại',cham,kq,'nutto')}
   var dang=false;
   function cham(){if(dang)return;dang=true;cho('Đang gửi bài…');
-    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v,ac:st.ac,reason:st.reason})})
+    fetch(D.gas,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({ma:D.ma,ten:st.ten,lop:st.lop,hsid:st.hsid||'',luot:st.luot,giay:Math.round((st.nop-st.bat)/1000),v:st.v,ac:st.ac,reason:st.reason})})
     .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else if(o.version!==2)cho('Máy chủ chưa xác nhận nhật ký mới. Báo giáo viên trước khi tiếp tục.',true);else ra(o)})
     .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
   window.addEventListener('online',function(){if(st.nop&&!st.kq)cham();else if(!st.het)loadCfg()});
