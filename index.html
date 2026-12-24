@@ -1,55 +1,28 @@
-<!DOCTYPE html>
-<html lang="vi">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CVA – Ôn thi tốt nghiệp THPT môn Toán 2027</title>
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CVA Math 2027 – Học liệu Toán THPT</title>
 <style>
-:root{--m:#85CED1;--chu:#1E1A1B}
-*{box-sizing:border-box}
-body{margin:0;background:color-mix(in srgb,var(--m) 13%,#fff);color:var(--chu);font:16px/1.45 "Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
-.khung{max-width:1080px;margin:0 auto;padding:0 16px}
-.dau{background:linear-gradient(135deg,var(--m),color-mix(in srgb,var(--m) 88%,#000));color:color-mix(in srgb,var(--m) 24%,#000);padding:26px 0 22px;box-shadow:0 2px 10px rgba(0,0,0,.15)}
-.dau h1{margin:0;font-size:clamp(1.35rem,3.4vw,2rem);line-height:1.25}
-.dau p{margin:.35em 0 0}.dau p:empty{display:none}
-.tim{margin:18px 0 6px}.tim input{width:100%;font:inherit;padding:10px 14px;border:1px solid color-mix(in srgb,var(--m) 45%,#ddd);border-radius:12px;background:#fff}
-.nhom{margin:22px 0 6px;font-size:1.12rem;color:color-mix(in srgb,var(--m) 50%,#000)}
-.bai{display:grid;grid-template-columns:2.4em minmax(9em,1fr) auto;align-items:center;gap:8px 12px;background:#fff;border:1px solid color-mix(in srgb,var(--m) 40%,#ddd);border-radius:14px;padding:9px 12px;margin:8px 0}
-.so{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:.88rem;font-weight:700;background:color-mix(in srgb,var(--m) 16%,#fff);color:color-mix(in srgb,var(--m) 50%,#000)}
-.ten{font-weight:700;overflow-wrap:anywhere}
-.nut{display:grid;grid-template-columns:repeat(4,122px);gap:6px}
-.n{display:flex;align-items:center;justify-content:center;gap:6px;min-height:37px;padding:6px 8px;border-radius:4px;color:#fff;text-decoration:none;font-weight:600;font-size:.88rem;white-space:nowrap}
-.n:hover{filter:brightness(1.12)}.n:focus-visible{outline:3px solid #111;outline-offset:2px}
-.bai-giang{background:#1C7378}.luyen-tap{background:#2C5D96}.lam-bai{background:#BA3A2C}.trinh-chieu{background:#8D3567}
-.trong{visibility:hidden}
-[hidden]{display:none!important}
-footer{text-align:center;color:#566;padding:22px 0 30px;font-size:.93rem}
-@media(max-width:860px){.bai{grid-template-columns:2.2em 1fr}.nut{grid-column:1/-1;grid-template-columns:repeat(4,1fr)}}
-@media(max-width:560px){.nut{grid-template-columns:1fr 1fr}.n{min-height:44px}.trong{display:none}}
-</style>
-</head>
-<body>
-<header class="dau"><div class="khung"><h1>CVA – Ôn thi tốt nghiệp THPT môn Toán 2027</h1><p>Đề minh họa tự soạn • Hàm số, Oxyz và thống kê</p></div></header>
-<main class="khung">
-<div class="tim" hidden><input type="search" placeholder="Tìm đề theo tên…" aria-label="Tìm đề"></div>
-<h2 class="nhom">Ôn tập học kì I</h2>
-<div class="bai"><span class="so">1</span><div class="ten">TOÁN 12 – ĐỀ MINH HỌA 01</div><div class="nut"><a class="n bai-giang" href="de/cva-01-bai-giang.html" target="_blank" rel="noopener"><span aria-hidden="true">📖</span> Bài giảng</a><a class="n luyen-tap" href="de/cva-01-luyen-tap.html" target="_blank" rel="noopener"><span aria-hidden="true">✍️</span> Luyện tập</a><a class="n lam-bai" href="de/cva-01-lam-bai.html" target="_blank" rel="noopener"><span aria-hidden="true">📝</span> Làm bài</a><a class="n trinh-chieu" href="de/cva-01-trinh-chieu.html" target="_blank" rel="noopener"><span aria-hidden="true">🖥️</span> Trình chiếu</a></div></div>
-<p id="khong" hidden>Không có đề nào khớp.</p>
-</main>
-<footer>Thầy Nguyễn Hữu Cường – THPT Chu Văn An (CVA)</footer>
-<script id="du-lieu" type="application/json">{"tieu_de": "CVA – Ôn thi tốt nghiệp THPT môn Toán 2027", "phu_de": "Đề minh họa tự soạn • Hàm số, Oxyz và thống kê", "chan_trang": "Thầy Nguyễn Hữu Cường – THPT Chu Văn An (CVA)", "mau": "#85CED1", "de": [{"ma": "cva-01", "ten": "TOÁN 12 – ĐỀ MINH HỌA 01", "nhom": "Ôn tập học kì I", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"]}]}</script>
+:root{color-scheme:light;--ink:#172b3e;--muted:#576b7c;--line:#d9e4e9;--navy:#12354e;--teal:#147b78;--bg:#f3f7f8}*{box-sizing:border-box}body{margin:0;font:16px/1.5 "Segoe UI",Arial,sans-serif;background:var(--bg);color:var(--ink)}a{color:inherit}button,input{font:inherit}button,a{touch-action:manipulation}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #df9619;outline-offset:3px}.wrap{max-width:1160px;margin:auto;padding:0 24px}.top{background:var(--navy);color:white;padding:28px 0 22px}.identity{display:flex;align-items:center;gap:15px}.logo{font-weight:800;letter-spacing:-1px;font-size:24px;border:2px solid #80d7d0;border-radius:10px;color:#a1ede4;padding:8px 12px}.top h1{margin:0;font-size:clamp(24px,4vw,36px);line-height:1.2}.top p{margin:5px 0 0;color:#d1e7e9;font-size:15px}.grades{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:24px 0}.grade{text-decoration:none;display:flex;justify-content:space-between;align-items:center;background:white;border:1px solid var(--line);border-radius:12px;padding:15px 20px;font-weight:700;font-size:19px}.grade.active{background:#e1f2ef;border-color:var(--teal);color:#075e5c}.grade small{font-size:12px;color:var(--muted);font-weight:500}.layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start}.side{background:white;border:1px solid var(--line);border-radius:12px;padding:14px}.side h2{font-size:14px;margin:3px 8px 13px;color:var(--muted)}.side a{display:block;padding:10px 12px;border-radius:7px;text-decoration:none;font-size:14px;margin:3px 0}.side a.active{background:#e1f2ef;color:#075e5c;font-weight:700}.side a:hover,.grade:hover{border-color:var(--teal);background:#eaf5f3}.content{min-width:0}.crumb{font-size:13px;color:var(--muted);margin-bottom:4px}.content h2{font-size:26px;line-height:1.2;margin:0 0 12px}.subtitle{color:var(--muted);margin:0 0 18px}.search{display:block;width:100%;padding:12px 14px;border:1px solid var(--line);background:white;border-radius:8px;margin:0 0 16px}.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.cat{display:block;text-decoration:none;background:white;border:1px solid var(--line);border-radius:10px;padding:17px;min-height:95px}.cat:hover{border-color:var(--teal)}.cat strong{display:block;margin-bottom:7px}.cat span{font-size:13px;color:var(--muted)}.exam{background:white;border:1px solid var(--line);border-radius:12px;padding:20px;margin-bottom:12px}.exam h3{margin:0 0 5px;font-size:19px}.exam p{margin:6px 0;color:var(--muted);font-size:14px}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.actions a{display:inline-block;text-decoration:none;padding:10px 14px;border:1px solid var(--line);border-radius:7px;font-size:14px;font-weight:600}.actions .lam-bai{background:var(--teal);color:white;border-color:var(--teal)}.empty{background:#fff;border:1px solid var(--line);border-radius:12px;padding:26px;text-align:center;color:var(--muted)}footer{text-align:center;color:var(--muted);font-size:14px;padding:32px 15px} @media(max-width:760px){.layout{grid-template-columns:1fr}.side{display:flex;flex-wrap:wrap;gap:3px}.side h2{width:100%;margin:0 5px}.side a{border:1px solid var(--line);padding:8px;font-size:13px}.grades{gap:6px}.grade{padding:11px;font-size:16px}.grade small{display:none}.wrap{padding:0 14px}.cards{grid-template-columns:1fr}.content h2{font-size:23px}}
+</style></head><body><header class="top"><div class="wrap identity"><div class="logo" aria-hidden="true">CVA</div><div><h1>CVA Math 2027</h1><p>Học liệu và kiểm tra Toán THPT · Năm học 2026–2027</p></div></div></header>
+<main class="wrap"><nav class="grades" id="grades" aria-label="Chọn khối"></nav><div class="layout"><nav id="side" class="side" aria-label="Chuyên mục"></nav><section class="content" aria-live="polite"><div class="crumb" id="crumb"></div><h2 id="heading"></h2><p class="subtitle" id="subtitle"></p><input class="search" id="search" type="search" placeholder="Tìm tên đề, bài hoặc chủ đề…" aria-label="Tìm học liệu"><div id="items"></div></section></div></main><footer>Thầy Nguyễn Hữu Cường – THPT Chu Văn An (CVA)</footer>
+<script id="du-lieu" type="application/json">{"tieu_de": "CVA Math 2027 – Học liệu Toán THPT", "phu_de": "Bài tập, luyện tập và kiểm tra", "chan_trang": "Thầy Nguyễn Hữu Cường – THPT Chu Văn An (CVA)", "mau": "#85CED1", "de": [{"ma": "cva-01", "ten": "TOÁN 12 – ĐỀ MINH HỌA 01", "nhom": "Ôn tập học kì I", "ban": ["bai-giang", "luyen-tap", "lam-bai", "trinh-chieu"], "khoi": 12, "chuyen_muc": "cuoi-ky-1", "dot": "Ôn tập HKI 2026–2027", "chu_de": "Hàm số, Oxyz và thống kê", "ghi_chu": "Đề minh họa ôn tập, không phải đề kiểm tra chính thức."}]}</script>
 <script>
-(function(){
-  var b=[].slice.call(document.querySelectorAll('.bai')),t=document.querySelector('.tim');
-  if(b.length<9)return; t.hidden=false;
-  function g(s){return s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase()}
-  t.firstChild.addEventListener('input',function(){
-    var q=g(this.value.trim()),n=0;
-    b.forEach(function(x){var ok=g(x.children[1].textContent).indexOf(q)>=0;x.hidden=!ok;n+=ok});
-    document.querySelectorAll('.nhom').forEach(function(h){var x=h.nextElementSibling,c=false;while(x&&x.className==='bai'){c=c||!x.hidden;x=x.nextElementSibling}h.hidden=!c});
-    document.getElementById('khong').hidden=n>0;
-  });
-})();
-</script>
-</body>
-</html>
+'use strict';
+const data=JSON.parse(document.getElementById('du-lieu').textContent);
+const categories=[['tai-lop','Bài tập tại lớp theo bài'],['ve-nha','Luyện tập về nhà theo bài'],['giua-ky-1','Kiểm tra giữa kỳ I'],['cuoi-ky-1','Kiểm tra cuối kỳ I'],['giua-ky-2','Kiểm tra giữa kỳ II'],['cuoi-ky-2','Kiểm tra cuối kỳ II'],['chua-dat','Củng cố cho học sinh chưa đạt'],['tot-nghiep-chu-de','Ôn thi tốt nghiệp theo chủ đề',12],['tot-nghiep-de','Ôn thi tốt nghiệp theo đề',12]];
+const modes={'bai-giang':'Bài giảng','luyen-tap':'Luyện tập','lam-bai':'Làm bài và nộp điểm','trinh-chieu':'Trình chiếu'};
+const el=id=>document.getElementById(id);
+function node(tag,txt,cls){let n=document.createElement(tag);if(txt!=null)n.textContent=txt;if(cls)n.className=cls;return n}
+function link(txt,href,cls){let a=node('a',txt,cls);a.href=href;return a}
+function route(){let m=location.hash.match(/^#khoi-(10|11|12)(?:\/([a-z0-9-]+))?$/);return [m?+m[1]:12,m&&m[2]||'']}
+function norm(s){return String(s||'').normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase()}
+function render(){let [g,c]=route(),cats=categories.filter(x=>!x[2]||x[2]===g),active=cats.find(x=>x[0]===c),all=data.de.filter(d=>Number(d.khoi)===g),q=norm(el('search').value.trim());
+el('grades').replaceChildren();for(let k of [10,11,12]){let a=link('Khối '+k,'#khoi-'+k,'grade'+(k===g?' active':''));a.append(node('small',data.de.filter(d=>+d.khoi===k).length+' học liệu'));if(k===g)a.setAttribute('aria-current','page');el('grades').append(a)}
+el('side').replaceChildren(node('h2','CHUYÊN MỤC KHỐI '+g));for(let x of [['','Tất cả chuyên mục'],...cats]){let a=link(x[1],'#khoi-'+g+(x[0]?'/'+x[0]:''),(x[0]===(active?c:'')?'active':''));if(a.className)a.setAttribute('aria-current','page');el('side').append(a)}
+el('crumb').textContent='Khối '+g+(active?' / '+active[1]:'');el('heading').textContent=active?active[1]:'Học liệu Toán '+g;el('subtitle').textContent=active?'Chọn học liệu phù hợp để học hoặc làm bài.':'Chọn chuyên mục theo mục đích học tập.';
+let box=el('items');box.replaceChildren();if(!active&&!q){let grid=node('div',null,'cards');cats.forEach(x=>{let a=link(null,'#khoi-'+g+'/'+x[0],'cat');a.append(node('strong',x[1]),node('span',all.filter(d=>d.chuyen_muc===x[0]).length+' học liệu'));grid.append(a)});box.append(grid);return}
+let items=all.filter(d=>(!active||d.chuyen_muc===c)&&(!q||norm([d.ten,d.chu_de,d.dot,d.nhom].join(' ')).includes(q)));
+if(!items.length){box.append(node('div',q?'Không tìm thấy học liệu phù hợp.':'Chưa có học liệu trong chuyên mục này. Giáo viên sẽ cập nhật sau.','empty'));return}
+items.forEach(d=>{let a=node('article',null,'exam');a.append(node('h3',d.ten),node('p',[d.chu_de,d.dot].filter(Boolean).join(' · ')));if(d.ghi_chu)a.append(node('p',d.ghi_chu));let buttons=node('div',null,'actions');for(let mode of d.ban||[])if(modes[mode]&&/^[a-z0-9-]+$/.test(d.ma)){let a=link(modes[mode],'de/'+d.ma+'-'+mode+'.html',mode);buttons.append(a)}a.append(buttons);box.append(a)})}
+window.addEventListener('hashchange',()=>{el('search').value='';render()});el('search').addEventListener('input',render);render()
+</script></body></html>
