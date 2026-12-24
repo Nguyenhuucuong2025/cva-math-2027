@@ -539,6 +539,7 @@ function lamBai(){
   // visibilitychange and blur can describe the same departure: count one episode.
   function away(k){if(!active())return;var a=st.ac;if(a.awaySince){if(k==='tab'&&a.awayType==='blur'){a.counts.blur=Math.max(0,(a.counts.blur||0)-1);a.counts.tab=(a.counts.tab||0)+1;a.awayType='tab';if(a.events.length&&a.events[a.events.length-1].type==='blur')a.events[a.events.length-1].type='tab';ghi(st);render()}return;}a.awaySince=Date.now();a.awayType=k;record(k)}
   function back(){if(!st.ac||!st.ac.awaySince)return;st.ac.awayMs+=Math.max(0,Date.now()-st.ac.awaySince);st.ac.awaySince=0;st.ac.awayType='';ghi(st);render()}
+  function reloadSignal(){if(!active())return;var a=st.ac,dt=Date.now()-a.awaySince,k=a.awayType,last=a.events[a.events.length-1];if(a.awaySince&&dt>=0&&dt<8000&&(k==='tab'||k==='blur')){a.counts[k]=Math.max(0,(a.counts[k]||0)-1);a.counts.reload=(a.counts.reload||0)+1;if(last&&last.type===k)last.type='reload';back();canh.textContent='Ghi nhận: Tải lại trang (gộp với tín hiệu rời trang).';ghi(st);render()}else{back();record('reload')}}
   function vaoFull(){if(!document.fullscreenEnabled||!document.documentElement.requestFullscreen){st.ac.fullState='khong-ho-tro';ghi(st);render();return}document.documentElement.requestFullscreen().then(function(){if(st.ac){st.ac.fullState='da-vao';ghi(st);render()}}).catch(function(){st.ac.fullState='khong-vao-duoc';canh.textContent='Không thể bật toàn màn hình. Giáo viên sẽ thấy trạng thái này.';ghi(st);render()})}
   document.addEventListener('visibilitychange',function(){if(document.hidden)away('tab');else if(document.hasFocus())back()});
   window.addEventListener('blur',function(){away(document.hidden?'tab':'blur')});
@@ -579,7 +580,7 @@ function lamBai(){
     .then(function(r){return r.json()}).then(function(o){dang=false;if(o.loi)cho('Máy chủ báo: '+o.loi+'. Em báo thầy cô, bài vẫn được giữ trên máy này.',true);else if(o.version!==2)cho('Máy chủ chưa xác nhận nhật ký mới. Báo giáo viên trước khi tiếp tục.',true);else ra(o)})
     .catch(function(){dang=false;cho('Chưa gửi được, có thể do mạng. Em giữ nguyên trang này, bài sẽ tự gửi lại khi có mạng.',true)})}
   window.addEventListener('online',function(){if(st.nop&&!st.kq)cham();else if(!st.het)loadCfg()});
-  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het){chay();if(active()){back();record('reload');if(active()&&st.ac.config.mode==='NGHIEM_TUC'){st.ac.fullState='can-vao-lai';ghi(st);render()}}}else{hien(false);loadCfg()}}
+  if(st.nop){chay();khoaBai();if(st.kq)ra(st.kq);else cham()}else if(st.het){chay();if(active()){reloadSignal();if(active()&&st.ac.config.mode==='NGHIEM_TUC'){st.ac.fullState='can-vao-lai';ghi(st);render()}}}else{hien(false);loadCfg()}}
 /* ===== Trình chiếu ===== */
 function trinhChieu(){
   var i=0,co=1.5,dem=tao('span'),net={},cv=tao('canvas'),but=false,g;cv.id='ve';than.append(cv);
